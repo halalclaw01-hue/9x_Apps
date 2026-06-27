@@ -1,0 +1,23 @@
+services:
+  appsmith:
+    image: appsmith/appsmith-ce:latest
+    container_name: 9x_appsmith
+    ports:
+      - "8084:80"
+      - "8085:443"
+    environment:
+      - APPSMITH_CLOUD_SERVICES_BASE_URL=
+      - APPSMITH_SUPER_ADMIN=admin@9xapps.com
+      - APPSMITH_SUPER_ADMIN_PASS=admin123
+      - APPSMITH_SUPER_ADMIN_NAME=Admin 9x
+      - APPSMITH_INSTANCE_NAME=9x_Apps
+      - APPSMITH_DISABLE_TELEMETRY=true
+    volumes:
+      - /vps/9x_Apps/stacks:/appsmith-stacks
+    restart: unless-stopped
+    networks:
+      - pocketbase_default
+
+networks:
+  pocketbase_default:
+    external: true
